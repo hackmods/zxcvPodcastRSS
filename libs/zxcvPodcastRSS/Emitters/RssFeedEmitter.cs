@@ -31,7 +31,8 @@ public sealed class RssFeedEmitter : IFeedEmitter
             NewLineHandling = NewLineHandling.Replace
         };
 
-        using var stringWriter = new StringWriter();
+        // StringWriter reports UTF-16 by default; override so the XML declaration is utf-8.
+        using var stringWriter = new Utf8StringWriter();
         using (var writer = XmlWriter.Create(stringWriter, settings))
         {
             writer.WriteStartDocument();
@@ -55,6 +56,11 @@ public sealed class RssFeedEmitter : IFeedEmitter
         }
 
         return stringWriter.ToString();
+    }
+
+    private sealed class Utf8StringWriter : StringWriter
+    {
+        public override Encoding Encoding => new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
     }
 
     private static void WriteChannel(XmlWriter writer, FeedChannelSnapshot channel)
