@@ -7,43 +7,44 @@ overview: |
 todos:
   - id: phase0-rss-rewrite
     content: "Phase 0: Rewrite zxcvPodcastRSS GenerateFeed() with XmlWriter; fix BUG-001 through BUG-010"
-    status: pending
+    status: completed
   - id: phase0-snapshots
     content: "Phase 0: Add FeedSnapshot/EpisodeSnapshot DTOs and IFeedEmitter interface"
-    status: pending
+    status: completed
   - id: phase0-golden-tests
     content: "Phase 0: Add golden-file RSS XML tests and XmlDocument validation"
-    status: pending
+    status: completed
   - id: phase0-net8
     content: "Phase 0: Upgrade all projects to net8.0; add .editorconfig and Directory.Build.props"
-    status: pending
+    status: completed
   - id: phase0-monorepo
     content: "Phase 0: Scaffold FeedForge.Domain, .Application, .Infrastructure, .Api projects"
-    status: pending
+    status: completed
   - id: phase0-database
     content: "Phase 0: PostgreSQL schema + EF Core migrations (workspaces, feeds, episodes, media_assets)"
-    status: pending
+    status: completed
   - id: phase0-rss-endpoint
     content: "Phase 0: GET /api/v1/feeds/{id}/rss.xml serving from DB seed data"
-    status: pending
+    status: completed
   - id: phase1-storage
     content: "Phase 1: S3/MinIO blob storage + IBlobStorage implementation"
-    status: pending
+    status: completed
   - id: phase1-upload
     content: "Phase 1: POST /feeds/{id}/uploads multipart + ffprobe metadata extraction"
-    status: pending
+    status: completed
   - id: phase1-worker
     content: "Phase 1: FeedForge.Worker with Hangfire ingest job (store → publish)"
-    status: pending
+    status: completed
   - id: phase1-overcast
     content: "Phase 1: End-to-end Overcast validation — upload MP3, subscribe, play, seek"
     status: pending
   - id: phase2-plugins
     content: "Phase 2: ISourceProvider + HttpUrlProvider + YouTubeProvider (yt-dlp)"
-    status: pending
+    status: completed
   - id: phase2-ingest-api
     content: "Phase 2: POST /feeds/{id}/ingest with idempotency + job status API"
-    status: pending
+    status: completed
+
   - id: phase3-chapters
     content: "Phase 3: Chapter CRUD + podcast:chapters JSON + tus.io large uploads"
     status: pending

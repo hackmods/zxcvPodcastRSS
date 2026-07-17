@@ -1,0 +1,85 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "libs", "libs", "{226B1342-2250-4971-92A3-8733A053F2D8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "zxcvPodcastRSS", "libs\zxcvPodcastRSS\zxcvPodcastRSS.csproj", "{18201F3B-A4A0-465B-B99B-33BE461AC69F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{5820CEFF-0C4A-439D-AB26-04D3BCC27869}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FeedForge.Domain", "src\FeedForge.Domain\FeedForge.Domain.csproj", "{13941366-F854-42C7-A07C-2618DF612271}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FeedForge.Application", "src\FeedForge.Application\FeedForge.Application.csproj", "{0ABC66B4-6BF5-42B6-8B6E-670B8F3725A2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FeedForge.Infrastructure", "src\FeedForge.Infrastructure\FeedForge.Infrastructure.csproj", "{966C94A0-8C07-4FBA-82F4-AAA1D51C80B8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FeedForge.Api", "src\FeedForge.Api\FeedForge.Api.csproj", "{43D4FB5D-9F16-45A1-940E-1FC5AE68C8AB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FeedForge.Worker", "src\FeedForge.Worker\FeedForge.Worker.csproj", "{BFCC0654-806E-4BC2-B9B9-1F2440071530}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{D8CCC9DA-926E-428D-933D-C333DFB0EF4D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FeedForge.Tests", "tests\FeedForge.Tests\FeedForge.Tests.csproj", "{093F3CEB-0F94-4758-A80A-DD77ABAB9CE4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "zxcvPodcastRSSTest", "zxcvPodcastRSSTest\zxcvPodcastRSSTest.csproj", "{28EC8267-C34A-4B7D-9164-75010E264903}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "zxcvPodcastRSSDemo", "zxcvPodcastRSSDemo\zxcvPodcastRSSDemo.csproj", "{27BE33C4-1F54-4087-8232-26C6D8C11627}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{18201F3B-A4A0-465B-B99B-33BE461AC69F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{18201F3B-A4A0-465B-B99B-33BE461AC69F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{18201F3B-A4A0-465B-B99B-33BE461AC69F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{18201F3B-A4A0-465B-B99B-33BE461AC69F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{13941366-F854-42C7-A07C-2618DF612271}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{13941366-F854-42C7-A07C-2618DF612271}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{13941366-F854-42C7-A07C-2618DF612271}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{13941366-F854-42C7-A07C-2618DF612271}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0ABC66B4-6BF5-42B6-8B6E-670B8F3725A2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0ABC66B4-6BF5-42B6-8B6E-670B8F3725A2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0ABC66B4-6BF5-42B6-8B6E-670B8F3725A2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0ABC66B4-6BF5-42B6-8B6E-670B8F3725A2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{966C94A0-8C07-4FBA-82F4-AAA1D51C80B8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{966C94A0-8C07-4FBA-82F4-AAA1D51C80B8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{966C94A0-8C07-4FBA-82F4-AAA1D51C80B8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{966C94A0-8C07-4FBA-82F4-AAA1D51C80B8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{43D4FB5D-9F16-45A1-940E-1FC5AE68C8AB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{43D4FB5D-9F16-45A1-940E-1FC5AE68C8AB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{43D4FB5D-9F16-45A1-940E-1FC5AE68C8AB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{43D4FB5D-9F16-45A1-940E-1FC5AE68C8AB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BFCC0654-806E-4BC2-B9B9-1F2440071530}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BFCC0654-806E-4BC2-B9B9-1F2440071530}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BFCC0654-806E-4BC2-B9B9-1F2440071530}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BFCC0654-806E-4BC2-B9B9-1F2440071530}.Release|Any CPU.Build.0 = Release|Any CPU
+		{093F3CEB-0F94-4758-A80A-DD77ABAB9CE4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{093F3CEB-0F94-4758-A80A-DD77ABAB9CE4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{093F3CEB-0F94-4758-A80A-DD77ABAB9CE4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{093F3CEB-0F94-4758-A80A-DD77ABAB9CE4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{28EC8267-C34A-4B7D-9164-75010E264903}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{28EC8267-C34A-4B7D-9164-75010E264903}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{28EC8267-C34A-4B7D-9164-75010E264903}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{28EC8267-C34A-4B7D-9164-75010E264903}.Release|Any CPU.Build.0 = Release|Any CPU
+		{27BE33C4-1F54-4087-8232-26C6D8C11627}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27BE33C4-1F54-4087-8232-26C6D8C11627}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27BE33C4-1F54-4087-8232-26C6D8C11627}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27BE33C4-1F54-4087-8232-26C6D8C11627}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{18201F3B-A4A0-465B-B99B-33BE461AC69F} = {226B1342-2250-4971-92A3-8733A053F2D8}
+		{13941366-F854-42C7-A07C-2618DF612271} = {5820CEFF-0C4A-439D-AB26-04D3BCC27869}
+		{0ABC66B4-6BF5-42B6-8B6E-670B8F3725A2} = {5820CEFF-0C4A-439D-AB26-04D3BCC27869}
+		{966C94A0-8C07-4FBA-82F4-AAA1D51C80B8} = {5820CEFF-0C4A-439D-AB26-04D3BCC27869}
+		{43D4FB5D-9F16-45A1-940E-1FC5AE68C8AB} = {5820CEFF-0C4A-439D-AB26-04D3BCC27869}
+		{BFCC0654-806E-4BC2-B9B9-1F2440071530} = {5820CEFF-0C4A-439D-AB26-04D3BCC27869}
+		{093F3CEB-0F94-4758-A80A-DD77ABAB9CE4} = {D8CCC9DA-926E-428D-933D-C333DFB0EF4D}
+	EndGlobalSection
+EndGlobal

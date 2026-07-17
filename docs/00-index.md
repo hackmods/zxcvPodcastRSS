@@ -20,9 +20,9 @@
 
 ## Resume checklist (for future sessions)
 
-- [ ] Read [01-codebase-review.md](./01-codebase-review.md) for current state
-- [ ] Read [10-known-bugs-and-gaps.md](./10-known-bugs-and-gaps.md) before touching `GenerateFeed()`
-- [ ] Pick phase from [09-phased-roadmap.md](./09-phased-roadmap.md)
+- [x] Read [01-codebase-review.md](./01-codebase-review.md) for current state
+- [x] Read [10-known-bugs-and-gaps.md](./10-known-bugs-and-gaps.md) before touching `GenerateFeed()`
+- [x] Pick phase from [09-phased-roadmap.md] (Phase 0–2 implemented)(./09-phased-roadmap.md)
 - [ ] Follow [../.cursor/plans/feedforge-master.plan.md](../.cursor/plans/feedforge-master.plan.md) todos
 - [ ] Validate RSS output against [06-rss-distribution.md](./06-rss-distribution.md) before Overcast testing
 

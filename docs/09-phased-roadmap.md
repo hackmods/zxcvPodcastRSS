@@ -9,20 +9,20 @@ Each phase has **acceptance criteria** that must pass before moving on.
 **Goal:** Fix RSS library; scaffold monorepo; prove XML output is client-safe.
 
 ### Tasks
-- [ ] Upgrade `zxcvPodcastRSS` to `net8.0`
-- [ ] Rewrite `GenerateFeed()` with `XmlWriter`
-- [ ] Fix all bugs in [10-known-bugs-and-gaps.md](./10-known-bugs-and-gaps.md)
-- [ ] Add `FeedSnapshot` / `EpisodeSnapshot` DTOs
-- [ ] Golden-file RSS tests (3+ fixtures: single episode, audiobook duration, special chars)
-- [ ] Create solution structure: `FeedForge.Domain`, `.Application`, `.Infrastructure`, `.Api`
-- [ ] PostgreSQL schema: workspaces, feeds, episodes, media_assets
-- [ ] EF Core migrations
-- [ ] `GET /feeds/{id}/rss.xml` reading from DB (no upload yet — seed data)
+- [x] Upgrade `zxcvPodcastRSS` to `net8.0`
+- [x] Rewrite `GenerateFeed()` with `XmlWriter`
+- [x] Fix all bugs in [10-known-bugs-and-gaps.md](./10-known-bugs-and-gaps.md)
+- [x] Add `FeedSnapshot` / `EpisodeSnapshot` DTOs
+- [x] Golden-file RSS tests (3+ fixtures: single episode, audiobook duration, special chars)
+- [x] Create solution structure: `FeedForge.Domain`, `.Application`, `.Infrastructure`, `.Api`
+- [x] PostgreSQL schema: workspaces, feeds, episodes, media_assets
+- [x] EF Core migrations
+- [x] `GET /feeds/{id}/rss.xml` reading from DB (no upload yet — seed data)
 
 ### Acceptance criteria
-- [ ] `dotnet test` passes including XML validation tests
-- [ ] Generated RSS loads in [Podbase validator](https://podba.se/validate/) without errors
-- [ ] GUID stable across two consecutive `GenerateFeed()` calls
+- [x] `dotnet test` passes including XML validation tests
+- [x] Generated RSS loads in [Podbase validator](https://podba.se/validate/) without errors
+- [x] GUID stable across two consecutive `GenerateFeed()` calls
 
 ---
 

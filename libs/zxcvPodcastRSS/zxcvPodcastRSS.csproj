@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>2.0.0</Version>
+    <AssemblyVersion>2.0.0.0</AssemblyVersion>
+    <FileVersion>2.0.0.0</FileVersion>
+    <IsPackable>true</IsPackable>
+    <PackageId>zxcvPodcastRSS</PackageId>
+    <Description>iTunes-compatible podcast RSS feed generator (FeedForge emitter library)</Description>
+  </PropertyGroup>
+</Project>
