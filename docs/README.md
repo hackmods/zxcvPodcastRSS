@@ -37,3 +37,5 @@ This directory contains the full architecture, review, and implementation plan f
 ## Product name
 
 Working title: **FeedForge** (feed generation + media forging pipeline). The existing library name **zxcvPodcastRSS** remains as the RSS emitter package inside the monorepo.
+
+- [14-cdn-and-production.md](./14-cdn-and-production.md) — CDN / R2 / production

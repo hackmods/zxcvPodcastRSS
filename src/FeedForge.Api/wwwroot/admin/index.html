@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FeedForge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark">FF</span>
+      <div>
+        <h1>FeedForge</h1>
+        <p>Personal podcast feeds for Overcast</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="library">Library</button>
+      <button class="tab" data-tab="ingest">Ingest</button>
+      <button class="tab" data-tab="player">Player</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="panel-library" class="panel active">
+      <div class="row">
+        <h2>Feeds</h2>
+        <button id="btn-refresh" class="ghost">Refresh</button>
+      </div>
+      <div id="feed-list" class="list"></div>
+      <form id="create-feed" class="stack">
+        <h3>New feed</h3>
+        <input name="title" placeholder="Title" required />
+        <input name="author" placeholder="Author" />
+        <input name="ownerEmail" placeholder="Owner email" type="email" />
+        <button type="submit">Create feed</button>
+      </form>
+      <div id="episode-panel" class="hidden">
+        <div class="row">
+          <h2 id="episode-heading">Episodes</h2>
+          <input id="search" placeholder="Search library…" />
+        </div>
+        <div id="episode-list" class="list"></div>
+      </div>
+    </section>
+
+    <section id="panel-ingest" class="panel">
+      <h2>Add content</h2>
+      <form id="upload-form" class="stack">
+        <h3>Upload audio</h3>
+        <select id="upload-feed" required></select>
+        <input name="title" placeholder="Episode title" />
+        <input name="file" type="file" accept="audio/*,video/*" required />
+        <button type="submit">Upload &amp; publish</button>
+      </form>
+      <form id="ingest-form" class="stack">
+        <h3>Ingest URL</h3>
+        <select id="ingest-feed" required></select>
+        <select name="provider">
+          <option value="youtube">YouTube</option>
+          <option value="vimeo">Vimeo</option>
+          <option value="http-url">Direct HTTP media</option>
+          <option value="rss-import">RSS import (legal use only)</option>
+        </select>
+        <input name="url" placeholder="https://…" required />
+        <button type="submit">Start ingest</button>
+      </form>
+      <p id="job-status" class="status"></p>
+    </section>
+
+    <section id="panel-player" class="panel">
+      <h2>Preview player</h2>
+      <select id="player-episode"></select>
+      <audio id="audio" controls preload="metadata"></audio>
+      <div id="chapter-rail" class="chapters"></div>
+      <form id="chapter-form" class="stack">
+        <h3>Edit chapters</h3>
+        <textarea id="chapter-json" rows="8" placeholder='[{"startMs":0,"title":"Intro"}]'></textarea>
+        <button type="submit">Save chapters</button>
+      </form>
+    </section>
+
+    <section id="panel-settings" class="panel">
+      <h2>Workspace</h2>
+      <div id="settings-box" class="stack"></div>
+      <p class="hint">Demo API key (dev): <code id="demo-key"></code></p>
+      <p class="hint">Copy RSS URL into Overcast → Podcasts → Add URL.</p>
+    </section>
+  </main>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>

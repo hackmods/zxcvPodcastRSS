@@ -79,7 +79,15 @@ public sealed class FeedCommands
             throw new InvalidOperationException($"Feed {feedId} not found.");
         }
 
-        var normalizedUrl = NormalizeUrl(request.Url);
+        var sourceKey = !string.IsNullOrWhiteSpace(request.UploadId)
+            ? request.UploadId!.Trim()
+            : request.Url?.Trim()
+              ?? throw new ArgumentException("Url or UploadId is required.");
+
+        var normalizedUrl = sourceKey.StartsWith("http://", StringComparison.OrdinalIgnoreCase)
+                            || sourceKey.StartsWith("https://", StringComparison.OrdinalIgnoreCase)
+            ? NormalizeUrl(sourceKey)
+            : sourceKey.ToLowerInvariant();
         var idempotencyKey = ComputeIdempotencyKey(feedId, normalizedUrl);
 
         var existing = await _db.Episodes
@@ -251,6 +259,7 @@ public sealed record CreateEpisodeRequest(
 
 public sealed record IngestRequest(
     string Provider,
-    string Url,
+    string? Url,
     string? Title,
-    string? TranscodeProfile);
+    string? TranscodeProfile,
+    string? UploadId = null);

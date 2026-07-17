@@ -1,6 +1,10 @@
 using FeedForge.Application.Abstractions;
+using FeedForge.Application.Auth;
+using FeedForge.Application.Chapters;
 using FeedForge.Application.Feeds;
 using FeedForge.Application.Ingest;
+using FeedForge.Application.Uploads;
+using FeedForge.Application.Webhooks;
 using FeedForge.Infrastructure.Media;
 using FeedForge.Infrastructure.Persistence;
 using FeedForge.Infrastructure.Sources;
@@ -38,14 +42,24 @@ public static class DependencyInjection
         services.Configure<LocalBlobStorageOptions>(configuration.GetSection("BlobStorage"));
         services.AddSingleton<LocalBlobStorage>();
         services.AddSingleton<IBlobStorage>(sp => sp.GetRequiredService<LocalBlobStorage>());
+        services.AddSingleton<ITusFileStore>(sp => sp.GetRequiredService<LocalBlobStorage>());
 
+        services.AddHttpClient("webhooks");
         services.AddSingleton<IMediaProbe, FfprobeMediaProbe>();
+        services.AddSingleton<YouTubeSourceProvider>();
+        services.AddSingleton<ISourceProvider>(sp => sp.GetRequiredService<YouTubeSourceProvider>());
         services.AddSingleton<ISourceProvider, UploadSourceProvider>();
         services.AddSingleton<ISourceProvider, HttpUrlSourceProvider>();
-        services.AddSingleton<ISourceProvider, YouTubeSourceProvider>();
+        services.AddSingleton<ISourceProvider, VimeoSourceProvider>();
+        services.AddSingleton<ISourceProvider, RssImportSourceProvider>();
 
         services.AddScoped<FeedRssService>();
         services.AddScoped<FeedCommands>();
+        services.AddScoped<EpisodeCommands>();
+        services.AddScoped<ChapterService>();
+        services.AddScoped<TusUploadService>();
+        services.AddScoped<ApiKeyService>();
+        services.AddScoped<WebhookDispatcher>();
         services.AddScoped<IngestProcessor>();
 
         services.AddHangfire(config => config

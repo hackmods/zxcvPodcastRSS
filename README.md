@@ -2,15 +2,13 @@
 
 Personal podcast feed platform for long-form audiobooks and ingested video audio, delivered as standards-compliant RSS for **Overcast** / Apple Podcasts on iPhone.
 
-This repository evolves the original **zxcvPodcastRSS** .NET library into a modular monolith:
-
 | Project | Role |
 |---------|------|
-| `libs/zxcvPodcastRSS` | RSS 2.0 + iTunes emitter (XmlWriter, v2) |
-| `src/FeedForge.Api` | REST API + RSS endpoint + Hangfire |
+| `libs/zxcvPodcastRSS` | RSS 2.0 + iTunes + JSON Feed emitters |
+| `src/FeedForge.Api` | REST API, admin UI, tus uploads, Hangfire |
 | `src/FeedForge.Worker` | Background ingest host (ffmpeg / yt-dlp) |
-| `src/FeedForge.Domain` / `.Application` / `.Infrastructure` | Modular monolith layers |
-| `docs/` | Architecture and phased roadmap |
+| `src/FeedForge.Cli` | `feedforge` dotnet tool |
+| `docs/` | Architecture and roadmap |
 
 ## Quick start
 
@@ -20,51 +18,47 @@ dotnet test FeedForge.sln
 dotnet run --project src/FeedForge.Api
 ```
 
-- Swagger: `http://localhost:5080/swagger` (dev)
-- Demo RSS: `GET /api/v1/feeds/22222222-2222-2222-2222-222222222222/rss.xml?token=demo-feed-token`
-- Health: `GET /health`
+- **Admin UI:** http://localhost:5080/admin/
+- **Swagger / OpenAPI:** http://localhost:5080/swagger → `/openapi/v1.json`
+- **Demo RSS:** `/api/v1/feeds/22222222-2222-2222-2222-222222222222/rss.xml?token=demo-feed-token`
+- **Demo JSON Feed:** same path with `/feed.json`
+- **Demo API key:** `ff_live_demo000000000000000000000001`
 
-Local defaults use **SQLite** (`feedforge.db`) and on-disk blob storage. For PostgreSQL + MinIO, see `deploy/docker-compose.yml`.
+Local defaults use **SQLite** + on-disk blobs. See `deploy/docker-compose.yml` and `docs/14-cdn-and-production.md` for Postgres/R2.
 
 ## Overcast subscription
 
-1. Create a feed: `POST /api/v1/feeds`
-2. Upload audio: `POST /api/v1/feeds/{id}/uploads` (multipart `file` + optional `title`)
-3. Wait for job `ready` via `GET /api/v1/jobs/{jobId}` or `GET /api/v1/episodes/{id}`
-4. In Overcast → Podcasts → **Add URL** → paste the `rssUrl` (includes `?token=`)
+1. Open the admin UI or `POST /api/v1/feeds`
+2. Upload audio (`POST /uploads` or tus `/files`) or ingest a URL
+3. Wait until the episode is `ready`
+4. In Overcast → Podcasts → **Add URL** → paste the feed `rssUrl` (includes `?token=`)
 
-## Ingest from URL
+## CLI
 
 ```bash
-curl -X POST http://localhost:5080/api/v1/feeds/{feedId}/ingest \
-  -H 'Content-Type: application/json' \
-  -d '{"provider":"youtube","url":"https://www.youtube.com/watch?v=..."}'
+dotnet run --project src/FeedForge.Cli -- feeds --base-url http://localhost:5080 --api-key ff_live_demo000000000000000000000001
+dotnet run --project src/FeedForge.Cli -- upload <feedId> ./book.mp3
+dotnet run --project src/FeedForge.Cli -- ingest <feedId> https://www.youtube.com/watch?v=... --provider youtube
 ```
 
-Enclosure URLs are always self-hosted media — never YouTube watch pages.
+Install as a tool: `dotnet pack src/FeedForge.Cli -c Release && dotnet tool install --global --add-source ./src/FeedForge.Cli/nupkg FeedForge.Cli`
+
+## Features by phase
+
+| Phase | Status |
+|-------|--------|
+| 0 Foundation (RSS v2, monorepo, seed RSS) | Done |
+| 1 Upload → publish | Done |
+| 2 YouTube / HTTP ingest plugins | Done |
+| 3 Chapters, tus, season/sort | Done |
+| 4 API keys, webhooks, JSON Feed, OPML, ETag | Done |
+| 5 Admin UI, player, search, CLI, Vimeo/rss-import | Done |
 
 ## Planning docs
 
 | Resource | Path |
 |----------|------|
-| Documentation index | [`docs/00-index.md`](docs/00-index.md) |
-| Phased roadmap | [`docs/09-phased-roadmap.md`](docs/09-phased-roadmap.md) |
-| Known bugs (fixed in v2) | [`docs/10-known-bugs-and-gaps.md`](docs/10-known-bugs-and-gaps.md) |
-| Cursor agent plan | [`.cursor/plans/feedforge-master.plan.md`](.cursor/plans/feedforge-master.plan.md) |
-
-## Library-only usage
-
-```csharp
-var feed = new PodcastFeed();
-feed.SetFeedOwner("Name", "you@example.com");
-feed.SetFeedDetails("Title", "https://example.com", "Summary", "Description");
-feed.AddPodcast(new PodcastModel {
-  Title = "Episode",
-  EnclosureUrl = "https://cdn.example.com/ep.mp3",
-  MimeType = "audio/mpeg",
-  ByteLength = 1_048_576,
-  DurationMs = 3_600_000,
-  Guid = Guid.NewGuid().ToString("D")
-});
-string rss = feed.GenerateFeed();
-```
+| Index | [`docs/00-index.md`](docs/00-index.md) |
+| Roadmap | [`docs/09-phased-roadmap.md`](docs/09-phased-roadmap.md) |
+| CDN / production | [`docs/14-cdn-and-production.md`](docs/14-cdn-and-production.md) |
+| Cursor plan | [`.cursor/plans/feedforge-master.plan.md`](.cursor/plans/feedforge-master.plan.md) |

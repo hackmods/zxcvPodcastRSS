@@ -1,3 +1,4 @@
+using FeedForge.Application.Auth;
 using FeedForge.Domain;
 using FeedForge.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -14,6 +15,9 @@ public static class SeedData
     public static readonly Guid DemoEpisodeGuid = Guid.Parse("550e8400-e29b-41d4-a716-446655440000");
     public const string DemoAccessToken = "demo-feed-token";
 
+    /// <summary>Demo API key plaintext for local/dev (hashed at seed time).</summary>
+    public const string DemoApiKeyPlaintext = "ff_live_demo000000000000000000000001";
+
     public static async Task InitializeAsync(IServiceProvider services)
     {
         using var scope = services.CreateScope();
@@ -27,12 +31,13 @@ public static class SeedData
             return;
         }
 
-        logger.LogInformation("Seeding demo feed and episode");
+        logger.LogInformation("Seeding demo workspace, feed, episode, chapters, and API key");
 
         var workspace = new Workspace
         {
             Id = DemoWorkspaceId,
-            Name = "Personal Library"
+            Name = "Personal Library",
+            SettingsJson = """{"allowedProviders":["upload","http-url","youtube","vimeo","rss-import"],"youtube":{"maxDurationMinutes":600}}"""
         };
 
         var feed = new Feed
@@ -71,7 +76,9 @@ public static class SeedData
             EpisodeType = EpisodeType.Full,
             ImageUrl = "https://via.placeholder.com/1400x1400.png?text=Episode",
             PublishState = PublishState.Ready,
-            SortOrder = 1
+            SortOrder = 1,
+            SeasonNumber = 1,
+            EpisodeNumber = 1
         };
 
         var asset = new MediaAsset
@@ -88,10 +95,28 @@ public static class SeedData
             Version = 1
         };
 
+        var chapters = new[]
+        {
+            new Chapter { EpisodeId = episode.Id, Title = "Introduction", StartMs = 0, SortOrder = 0 },
+            new Chapter { EpisodeId = episode.Id, Title = "Main theme", StartMs = 20_000, SortOrder = 1 },
+            new Chapter { EpisodeId = episode.Id, Title = "Closing", StartMs = 50_000, EndMs = 65_000, SortOrder = 2 }
+        };
+
+        var apiKey = new ApiKey
+        {
+            WorkspaceId = workspace.Id,
+            Name = "Demo key",
+            Prefix = DemoApiKeyPlaintext[..16],
+            KeyHash = ApiKeyService.Hash(DemoApiKeyPlaintext),
+            IsActive = true
+        };
+
         db.Workspaces.Add(workspace);
         db.Feeds.Add(feed);
         db.Episodes.Add(episode);
         db.MediaAssets.Add(asset);
+        db.Chapters.AddRange(chapters);
+        db.ApiKeys.Add(apiKey);
         await db.SaveChangesAsync();
     }
 }

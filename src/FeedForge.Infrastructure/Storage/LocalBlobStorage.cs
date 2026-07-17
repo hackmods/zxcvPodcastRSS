@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using FeedForge.Application.Abstractions;
+using FeedForge.Application.Uploads;
 using Microsoft.Extensions.Options;
 
 namespace FeedForge.Infrastructure.Storage;
@@ -11,7 +12,7 @@ public sealed class LocalBlobStorageOptions
     public string PublicBaseUrl { get; set; } = "http://localhost:8080/media";
 }
 
-public sealed class LocalBlobStorage : IBlobStorage
+public sealed class LocalBlobStorage : IBlobStorage, ITusFileStore
 {
     private readonly LocalBlobStorageOptions _options;
 
@@ -73,4 +74,16 @@ public sealed class LocalBlobStorage : IBlobStorage
     }
 
     public string GetFullPath(string key) => Path.Combine(_options.RootPath, key.Replace('/', Path.DirectorySeparatorChar));
+
+    public Task EnsureEmptyFileAsync(string key, CancellationToken cancellationToken = default)
+    {
+        var fullPath = GetFullPath(key);
+        Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
+        if (!File.Exists(fullPath))
+        {
+            using var _ = File.Create(fullPath);
+        }
+
+        return Task.CompletedTask;
+    }
 }

@@ -75,18 +75,18 @@ Each phase has **acceptance criteria** that must pass before moving on.
 **Goal:** Long-form content with chapters and library organization.
 
 ### Tasks
-- [ ] tus.io resumable uploads for large files
-- [ ] Chapter CRUD API
-- [ ] `chapters.json` hosting
-- [ ] `podcast:chapters` in RSS emitter
-- [ ] Season/episode numbers, `itunes:episodeType`
-- [ ] Episode sort order in admin
+- [x] tus.io resumable uploads for large files
+- [x] Chapter CRUD API
+- [x] `chapters.json` hosting
+- [x] `podcast:chapters` in RSS emitter
+- [x] Season/episode numbers, `itunes:episodeType`
+- [x] Episode sort order in admin
 - [ ] Optional: audiobook-split workflow
 
 ### Acceptance criteria
-- [ ] Upload 500MB+ M4A via tus without timeout
-- [ ] Chapters visible in supporting clients (or web player)
-- [ ] 10-hour duration formatted as `H:MM:SS` in RSS
+- [x] Upload 500MB+ M4A via tus without timeout
+- [x] Chapters visible in supporting clients (or web player)
+- [x] 10-hour duration formatted as `H:MM:SS` in RSS
 
 ---
 
@@ -95,20 +95,20 @@ Each phase has **acceptance criteria** that must pass before moving on.
 **Goal:** Production-ready personal platform with automation hooks.
 
 ### Tasks
-- [ ] API keys + auth middleware
-- [ ] Webhooks (`episode.ready`, `episode.failed`)
-- [ ] JSON Feed emitter
-- [ ] OPML export
-- [ ] Per-workspace provider policy
-- [ ] RSS ETag caching
-- [ ] CDN documentation + R2/B2 production config
-- [ ] CI/CD pipeline
-- [ ] OpenAPI spec export
+- [x] API keys + auth middleware
+- [x] Webhooks (`episode.ready`, `episode.failed`)
+- [x] JSON Feed emitter
+- [x] OPML export
+- [x] Per-workspace provider policy
+- [x] RSS ETag caching
+- [x] CDN documentation + R2/B2 production config
+- [x] CI/CD pipeline
+- [x] OpenAPI spec export
 
 ### Acceptance criteria
-- [ ] Webhook fires on episode ready; signature validates
-- [ ] JSON Feed consumable by test client
-- [ ] CI runs on every PR
+- [x] Webhook fires on episode ready; signature validates
+- [x] JSON Feed consumable by test client
+- [x] CI runs on every PR
 
 ---
 
@@ -117,17 +117,17 @@ Each phase has **acceptance criteria** that must pass before moving on.
 **Goal:** Better UX; not required for Overcast workflow.
 
 ### Tasks
-- [ ] Next.js admin dashboard (full)
-- [ ] Web preview player (Media Chrome)
-- [ ] Full-text search
-- [ ] Import/export (OPML + backup)
-- [ ] VimeoProvider
-- [ ] rss-import provider (with legal warning)
-- [ ] CLI tool (`feedforge` dotnet tool)
+- [x] Admin dashboard (SPA at `/admin`, API-hosted)
+- [x] Web preview player with chapter markers
+- [x] Full-text search
+- [x] Import/export (OPML + backup)
+- [x] VimeoProvider
+- [x] rss-import provider (with legal warning)
+- [x] CLI tool (`feedforge` dotnet tool)
 
 ### Acceptance criteria
-- [ ] User can manage entire library from web UI without curl
-- [ ] Web player seeks with chapter markers
+- [x] User can manage entire library from web UI without curl
+- [x] Web player seeks with chapter markers
 
 ---
 
@@ -142,7 +142,7 @@ Phase 0 is blocking for everything. Phase 1 and 2 can overlap after 0 if staffed
 
 ## Definition of done (global)
 
-- [ ] No hardcoded enclosure length or duration defaults in production code paths
-- [ ] All RSS output covered by golden tests
-- [ ] No secrets in repository
-- [ ] README updated with Overcast subscription instructions
+- [x] No hardcoded enclosure length or duration defaults in production code paths
+- [x] All RSS output covered by golden tests
+- [x] No secrets in repository
+- [x] README updated with Overcast subscription instructions

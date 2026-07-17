@@ -17,5 +17,11 @@ public interface IFeedForgeDbContext
 
     DbSet<IngestJob> IngestJobs { get; }
 
+    DbSet<ApiKey> ApiKeys { get; }
+
+    DbSet<WebhookEndpoint> WebhookEndpoints { get; }
+
+    DbSet<TusUpload> TusUploads { get; }
+
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }

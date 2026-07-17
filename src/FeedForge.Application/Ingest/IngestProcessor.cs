@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using FeedForge.Application.Abstractions;
+using FeedForge.Application.Webhooks;
 using FeedForge.Domain;
 using FeedForge.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -13,6 +14,7 @@ public sealed class IngestProcessor
     private readonly IEnumerable<ISourceProvider> _providers;
     private readonly IBlobStorage _blobStorage;
     private readonly IMediaProbe _mediaProbe;
+    private readonly WebhookDispatcher _webhooks;
     private readonly ILogger<IngestProcessor> _logger;
 
     public IngestProcessor(
@@ -20,12 +22,14 @@ public sealed class IngestProcessor
         IEnumerable<ISourceProvider> providers,
         IBlobStorage blobStorage,
         IMediaProbe mediaProbe,
+        WebhookDispatcher webhooks,
         ILogger<IngestProcessor> logger)
     {
         _db = db;
         _providers = providers;
         _blobStorage = blobStorage;
         _mediaProbe = mediaProbe;
+        _webhooks = webhooks;
         _logger = logger;
     }
 
@@ -34,6 +38,8 @@ public sealed class IngestProcessor
         var job = await _db.IngestJobs
             .Include(j => j.Episode)!
                 .ThenInclude(e => e!.MediaAssets)
+            .Include(j => j.Episode)!
+                .ThenInclude(e => e!.Feed)
             .FirstOrDefaultAsync(j => j.Id == jobId, cancellationToken);
 
         if (job?.Episode is null)
@@ -59,7 +65,7 @@ public sealed class IngestProcessor
             var descriptor = new SourceDescriptor(
                 job.ProviderId,
                 job.SourceUrl,
-                job.ProviderId == "upload" ? job.SourceUrl : null,
+                job.ProviderId is "upload" ? job.SourceUrl : null,
                 null);
 
             var manifest = await provider.ResolveAsync(descriptor, cancellationToken);
@@ -148,6 +154,15 @@ public sealed class IngestProcessor
             job.CompletedAt = DateTimeOffset.UtcNow;
             await _db.SaveChangesAsync(cancellationToken);
 
+            if (episode.Feed is not null)
+            {
+                await _webhooks.DispatchAsync(
+                    episode.Feed.WorkspaceId,
+                    "episode.ready",
+                    new { episodeId = episode.Id, feedId = episode.FeedId, title = episode.Title, jobId = job.Id },
+                    cancellationToken);
+            }
+
             _logger.LogInformation("Ingest job {JobId} succeeded for episode {EpisodeId}", jobId, episode.Id);
         }
         catch (Exception ex)
@@ -160,6 +175,15 @@ public sealed class IngestProcessor
             episode.ErrorMessage = ex.Message;
             episode.UpdatedAt = DateTimeOffset.UtcNow;
             await _db.SaveChangesAsync(cancellationToken);
+
+            if (episode.Feed is not null)
+            {
+                await _webhooks.DispatchAsync(
+                    episode.Feed.WorkspaceId,
+                    "episode.failed",
+                    new { episodeId = episode.Id, feedId = episode.FeedId, error = ex.Message, jobId = job.Id },
+                    cancellationToken);
+            }
         }
         finally
         {

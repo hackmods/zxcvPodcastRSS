@@ -47,13 +47,13 @@ todos:
 
   - id: phase3-chapters
     content: "Phase 3: Chapter CRUD + podcast:chapters JSON + tus.io large uploads"
-    status: pending
+    status: completed
   - id: phase4-hardening
     content: "Phase 4: API keys, webhooks, JSON Feed, CI/CD, CDN production config"
-    status: pending
+    status: completed
   - id: phase5-polish
-    content: "Phase 5: Next.js admin dashboard + web preview player (optional)"
-    status: pending
+    content: "Phase 5: Admin SPA (/admin), preview player, CLI, Vimeo/rss-import, search"
+    status: completed
 ---
 
 # FeedForge — Cursor Master Plan

@@ -6,14 +6,18 @@ namespace FeedForge.Application.Feeds;
 
 public static class FeedSnapshotMapper
 {
-    public static FeedSnapshot ToSnapshot(Feed feed, string? selfLink = null, IEnumerable<Episode>? episodes = null)
+    public static FeedSnapshot ToSnapshot(
+        Feed feed,
+        string? selfLink = null,
+        string? publicBaseUrl = null,
+        IEnumerable<Episode>? episodes = null)
     {
         var readyEpisodes = (episodes ?? feed.Episodes)
             .Where(e => e.PublishState == PublishState.Ready)
             .AsEnumerable()
-            .OrderByDescending(e => e.PublishDate)
-            .ThenBy(e => e.SortOrder)
-            .Select(MapEpisode)
+            .OrderBy(e => e.SortOrder)
+            .ThenByDescending(e => e.PublishDate)
+            .Select(e => MapEpisode(e, publicBaseUrl))
             .ToList();
 
         return new FeedSnapshot(
@@ -34,10 +38,16 @@ public static class FeedSnapshotMapper
             readyEpisodes);
     }
 
-    private static EpisodeSnapshot MapEpisode(Episode episode)
+    private static EpisodeSnapshot MapEpisode(Episode episode, string? publicBaseUrl)
     {
         var asset = SelectEnclosure(episode)
             ?? throw new InvalidOperationException($"Episode {episode.Id} is ready but has no media asset.");
+
+        string? chaptersUrl = null;
+        if (episode.Chapters is { Count: > 0 } && !string.IsNullOrWhiteSpace(publicBaseUrl))
+        {
+            chaptersUrl = $"{publicBaseUrl.TrimEnd('/')}/api/v1/episodes/{episode.Id}/chapters.json";
+        }
 
         return new EpisodeSnapshot(
             Guid: episode.Guid.ToString("D"),
@@ -57,7 +67,7 @@ public static class FeedSnapshotMapper
             EpisodeType: episode.EpisodeType.ToString().ToLowerInvariant(),
             SeasonNumber: episode.SeasonNumber,
             EpisodeNumber: episode.EpisodeNumber,
-            ChaptersUrl: null);
+            ChaptersUrl: chaptersUrl);
     }
 
     public static MediaAsset? SelectEnclosure(Episode episode)

@@ -27,3 +27,15 @@
 - Upload + HTTP URL + YouTube source providers
 - Local blob storage with HTTP Range support
 - Hangfire ingest jobs + ffprobe metadata
+
+
+## 3.0.0 — Phases 3–5
+
+- Chapters CRUD, Podcast Index JSON, WebVTT, `podcast:chapters` in RSS
+- tus resumable uploads (`/files`) with auto-ingest on completion
+- Episode PATCH (sort/season/episodeType), full-text search
+- API keys middleware, webhook HMAC delivery, workspace provider settings
+- JSON Feed + OPML export + RSS/JSON ETag caching
+- Admin UI at `/admin` with preview player + chapter seek
+- Vimeo + rss-import providers; `FeedForge.Cli` tool
+- CDN/production guide in `docs/14-cdn-and-production.md`
