@@ -1,0 +1,62 @@
+---
+description: FeedForge project context — podcast RSS platform evolving from zxcvPodcastRSS
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# FeedForge Project Rules
+
+## What this project is
+
+Evolving **zxcvPodcastRSS** (.NET RSS library) into **FeedForge** — a personal podcast feed platform for:
+- Uploaded long-form audiobooks
+- Ingested YouTube/video → self-hosted audio
+- Valid RSS for Overcast / Apple Podcasts on iPhone
+
+## Planning docs (read before implementing)
+
+- Index: `docs/00-index.md`
+- Bugs to fix first: `docs/10-known-bugs-and-gaps.md`
+- Architecture: `docs/02-architecture.md`
+- Roadmap: `docs/09-phased-roadmap.md`
+- Cursor plan: `.cursor/plans/feedforge-master.plan.md`
+- Post-review notes: `docs/13-observations-and-missed-items.md`
+
+## Current codebase reality
+
+- NOT a web app yet — only `zxcvPodcastRSS` library + console demo + 3 unit tests
+- `PodcastFeed.GenerateFeed()` has production-blocking bugs (hardcoded enclosure length, broken GUIDs)
+- Target framework: upgrade `net6.0` → `net8.0`
+
+## Non-negotiable invariants
+
+1. Episode GUIDs are immutable once created
+2. Enclosure URLs must be direct HTTPS media files (never YouTube watch URLs)
+3. Enclosure `length` = real byte size from ffprobe/storage
+4. `itunes:duration` = real duration (support `HH:MM:SS` for audiobooks)
+5. XML must be well-formed with proper escaping (use XmlWriter)
+
+## Architecture constraints
+
+- Modular monolith: `FeedForge.Api` + `FeedForge.Worker` + `libs/zxcvPodcastRSS`
+- Plugin interfaces: `ISourceProvider`, `IBlobStorage`, `IFeedEmitter`
+- PostgreSQL + JSONB for extensible metadata
+- ffmpeg/yt-dlp run in Worker only, not API process
+- iPhone playback via Overcast + private RSS (no custom iOS app)
+
+## Implementation order
+
+Follow `.cursor/plans/feedforge-master.plan.md` phases 0 → 5.
+Do not skip Phase 0 RSS fixes.
+
+## Code style
+
+- Match existing C# conventions in `zxcvPodcastRSS/`
+- Minimal scope per change; no over-engineering
+- Add golden-file RSS tests for any emitter changes
+- Run `dotnet test` before commit
+
+## Branch naming (cloud agents)
+
+Use: `cursor/<descriptive-name>-237d`
