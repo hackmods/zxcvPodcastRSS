@@ -73,7 +73,27 @@ public sealed class LocalBlobStorage : IBlobStorage, ITusFileStore
         return Task.CompletedTask;
     }
 
-    public string GetFullPath(string key) => Path.Combine(_options.RootPath, key.Replace('/', Path.DirectorySeparatorChar));
+    public string GetFullPath(string key)
+    {
+        if (string.IsNullOrWhiteSpace(key))
+        {
+            throw new ArgumentException("Storage key is required.", nameof(key));
+        }
+
+        var root = Path.GetFullPath(_options.RootPath);
+        var combined = Path.GetFullPath(Path.Combine(root, key.Replace('/', Path.DirectorySeparatorChar)));
+        var rootPrefix = root.EndsWith(Path.DirectorySeparatorChar)
+            ? root
+            : root + Path.DirectorySeparatorChar;
+
+        if (!combined.StartsWith(rootPrefix, StringComparison.Ordinal)
+            && !string.Equals(combined, root, StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException("Storage key escapes the configured blob root.");
+        }
+
+        return combined;
+    }
 
     public Task EnsureEmptyFileAsync(string key, CancellationToken cancellationToken = default)
     {

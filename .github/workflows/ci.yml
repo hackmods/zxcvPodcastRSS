@@ -16,6 +16,9 @@ jobs:
         with:
           dotnet-version: "8.0.x"
 
+      - name: Install ffmpeg (ffprobe available for non-stubbed paths)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
       - name: Restore
         run: dotnet restore FeedForge.sln
 

@@ -1,4 +1,5 @@
 using FeedForge.Application.Abstractions;
+using FeedForge.Application.Security;
 
 namespace FeedForge.Infrastructure.Sources;
 
@@ -29,7 +30,7 @@ public sealed class HttpUrlSourceProvider : ISourceProvider
     public async Task<SourceManifest> ResolveAsync(SourceDescriptor input, CancellationToken cancellationToken = default)
     {
         var url = input.Url ?? throw new ArgumentException("Url is required.");
-        ValidateNotPrivate(url);
+        UrlSafety.EnsureSafeHttpUrl(url);
 
         using var request = new HttpRequestMessage(HttpMethod.Head, url);
         using var response = await Http.SendAsync(request, cancellationToken);
@@ -53,14 +54,5 @@ public sealed class HttpUrlSourceProvider : ISourceProvider
                 new SourceMediaCandidate(url, contentType, length, null, RequiresDownload: true)
             ],
             Metadata: new Dictionary<string, string>());
-    }
-
-    private static void ValidateNotPrivate(string url)
-    {
-        var host = new Uri(url).Host;
-        if (host is "localhost" or "127.0.0.1" or "::1" || host.StartsWith("10.") || host.StartsWith("192.168.") || host.StartsWith("169.254."))
-        {
-            throw new InvalidOperationException("Refusing to fetch private/internal URLs (SSRF protection).");
-        }
     }
 }

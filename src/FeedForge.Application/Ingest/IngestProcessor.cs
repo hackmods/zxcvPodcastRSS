@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using FeedForge.Application.Abstractions;
+using FeedForge.Application.Security;
 using FeedForge.Application.Webhooks;
 using FeedForge.Domain;
 using FeedForge.Domain.Entities;
@@ -222,6 +223,7 @@ public sealed class IngestProcessor
             return url;
         }
 
+        UrlSafety.EnsureSafeHttpUrl(url);
         using var http = new HttpClient();
         var bytes = await http.GetByteArrayAsync(url, cancellationToken);
         var path = Path.Combine(Path.GetTempPath(), $"feedforge-{Guid.NewGuid():N}.bin");

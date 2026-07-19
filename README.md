@@ -24,7 +24,9 @@ dotnet run --project src/FeedForge.Api
 - **Demo JSON Feed:** same path with `/feed.json`
 - **Demo API key:** `ff_live_demo000000000000000000000001`
 
-Local defaults use **SQLite** + on-disk blobs. See `deploy/docker-compose.yml` and `docs/14-cdn-and-production.md` for Postgres/R2.
+Local defaults use **SQLite** + on-disk blobs + Hangfire **MemoryStorage** (jobs do not survive process restart). See `deploy/docker-compose.yml` and `docs/14-cdn-and-production.md` for Postgres/R2 guidance — object storage adapters and durable queues are still pending.
+
+**Auth:** `Auth:RequireApiKey` defaults to `false` for local development. Enable it before exposing the API beyond localhost.
 
 ## Overcast subscription
 
@@ -32,6 +34,8 @@ Local defaults use **SQLite** + on-disk blobs. See `deploy/docker-compose.yml` a
 2. Upload audio (`POST /uploads` or tus `/files`) or ingest a URL
 3. Wait until the episode is `ready`
 4. In Overcast → Podcasts → **Add URL** → paste the feed `rssUrl` (includes `?token=`)
+
+Manual Overcast device validation (Range seeking, resume sync) is still pending outside CI.
 
 ## CLI
 
@@ -47,12 +51,12 @@ Install as a tool: `dotnet pack src/FeedForge.Cli -c Release && dotnet tool inst
 
 | Phase | Status |
 |-------|--------|
-| 0 Foundation (RSS v2, monorepo, seed RSS) | Done |
-| 1 Upload → publish | Done |
-| 2 YouTube / HTTP ingest plugins | Done |
-| 3 Chapters, tus, season/sort | Done |
-| 4 API keys, webhooks, JSON Feed, OPML, ETag | Done |
-| 5 Admin UI, player, search, CLI, Vimeo/rss-import | Done |
+| 0 Foundation (RSS v2, monorepo, seed RSS) | Done (local/dev) |
+| 1 Upload → publish | Done locally; Overcast device acceptance pending |
+| 2 YouTube / HTTP ingest plugins | Done (local; needs ffmpeg/yt-dlp) |
+| 3 Chapters, tus, season/sort | Done (local/dev) |
+| 4 API keys, webhooks, JSON Feed, OPML, ETag | Done (local/dev; durable queue/CDN adapters pending) |
+| 5 Admin UI, player, search, CLI, Vimeo/rss-import | Done (local/dev) |
 
 ## Planning docs
 

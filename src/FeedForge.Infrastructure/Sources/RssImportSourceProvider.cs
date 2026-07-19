@@ -1,5 +1,6 @@
 using System.Xml.Linq;
 using FeedForge.Application.Abstractions;
+using FeedForge.Application.Security;
 using Microsoft.Extensions.Logging;
 
 namespace FeedForge.Infrastructure.Sources;
@@ -30,6 +31,7 @@ public sealed class RssImportSourceProvider : ISourceProvider
     public async Task<SourceManifest> ResolveAsync(SourceDescriptor input, CancellationToken cancellationToken = default)
     {
         var url = input.Url ?? throw new ArgumentException("Url is required.");
+        UrlSafety.EnsureSafeHttpUrl(url);
         _logger.LogWarning(
             "rss-import used for {Url}. Ensure you have redistribution rights.",
             url);
@@ -50,6 +52,7 @@ public sealed class RssImportSourceProvider : ISourceProvider
 
         var enclosureUrl = enclosure.Attribute("url")?.Value
             ?? throw new InvalidOperationException("Enclosure missing url.");
+        UrlSafety.EnsureSafeHttpUrl(enclosureUrl);
         var mime = enclosure.Attribute("type")?.Value ?? "audio/mpeg";
         long? length = long.TryParse(enclosure.Attribute("length")?.Value, out var l) ? l : null;
 

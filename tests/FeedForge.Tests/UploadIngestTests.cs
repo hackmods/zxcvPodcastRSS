@@ -2,10 +2,13 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
+using FeedForge.Application.Abstractions;
 using FeedForge.Domain;
 using FeedForge.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace FeedForge.Tests;
 
@@ -25,6 +28,12 @@ public class UploadIngestTests
             builder.UseSetting("ConnectionStrings:Default", $"Data Source={_dbPath}");
             builder.UseSetting("BlobStorage:RootPath", blobRoot);
             builder.UseSetting("BlobStorage:PublicBaseUrl", "http://localhost/media");
+            builder.ConfigureTestServices(services =>
+            {
+                // CI runners may not have ffprobe; stub probe for deterministic upload path tests.
+                services.RemoveAll<IMediaProbe>();
+                services.AddSingleton<IMediaProbe, StubMediaProbe>();
+            });
         });
     }
 
@@ -43,7 +52,7 @@ public class UploadIngestTests
     {
         var client = _factory.CreateClient();
 
-        // Tiny fake mp3-like payload; upload path uses copy profile + ffprobe fallback.
+        // Tiny fake mp3-like payload; upload path uses copy profile + stubbed probe.
         var bytes = Enumerable.Repeat((byte)0xFF, 4096).ToArray();
         using var content = new MultipartFormDataContent();
         var fileContent = new ByteArrayContent(bytes);
@@ -88,5 +97,19 @@ public class UploadIngestTests
         StringAssert.Contains(xml, "Chapter One");
         StringAssert.Contains(xml, "length=");
         Assert.IsFalse(xml.Contains("length=\"1024\""));
+    }
+
+    private sealed class StubMediaProbe : IMediaProbe
+    {
+        public Task<MediaProbeResult> ProbeAsync(string filePath, CancellationToken cancellationToken = default)
+        {
+            var length = File.Exists(filePath) ? new FileInfo(filePath).Length : 4096;
+            return Task.FromResult(new MediaProbeResult(
+                DurationMs: 60_000,
+                ByteLength: length,
+                Codec: "mp3",
+                FormatName: "mp3",
+                Bitrate: 128_000));
+        }
     }
 }
