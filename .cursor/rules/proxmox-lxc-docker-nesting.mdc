@@ -1,0 +1,33 @@
+---
+description: Creating Proxmox LXC containers for Docker — enforce nesting=1 and keyctl=1 for nested virtualization. Use when the user asks to create, provision, or size a Proxmox Ubuntu LXC/CT for Docker.
+alwaysApply: false
+---
+
+# Proxmox LXC for Docker (nested virtualization)
+
+When asked to create a Proxmox LXC container that will run Docker, always enforce nested-virtualization-friendly features.
+
+## Required constraints
+
+- Create the container with `features` including **`nesting=1`** and **`keyctl=1`** (e.g. `features=nesting=1,keyctl=1`).
+- Do not omit, weaken, or "optimize away" these flags when Docker will run inside the CT.
+- Prefer Ubuntu LXC templates unless the user specifies otherwise.
+- Size CPU/RAM/disk appropriately for the workspace/project scope after reviewing the repo.
+
+## Workflow
+
+1. Review the workspace to understand project scope and resource needs.
+2. Use Proxmox tools to create a new Ubuntu LXC sized for the project.
+3. Ensure creation includes `features` with `nesting=1` and `keyctl=1`.
+4. Start the container and wait until it has an IP on the bridged network.
+5. Provide exact SSH commands to log in and install Docker.
+
+## Prompt template (canonical request)
+
+Use this as the default interpretation when the user asks for a Docker-ready Proxmox LXC:
+
+> Review my workspace to understand the scope of this project. Please use your Proxmox tools to create a new Ubuntu LXC container sized appropriately for this project.
+>
+> CRITICAL: Because I will be running Docker inside this container, you must ensure the container is created with the `features` parameter including `nesting=1` and `keyctl=1`.
+>
+> Once the container is created, started, and has acquired an IP address on the bridged network, provide me with the exact SSH commands I need to log in and install Docker.
