@@ -5,6 +5,9 @@
 /.vs/slnx.sqlite
 /.vs/ProjectSettings.json
 
+# Private secrets (credentials, host IPs, LXC passwords) — never commit
+.secrets/
+
 ###################
 # compiled source #
 ###################
