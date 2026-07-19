@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main, cursor/**]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Install ffmpeg (ffprobe available for non-stubbed paths)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Restore
+        run: dotnet restore FeedForge.sln
+
+      - name: Build
+        run: dotnet build FeedForge.sln -c Release --no-restore
+
+      - name: Test
+        run: dotnet test FeedForge.sln -c Release --no-build --verbosity normal

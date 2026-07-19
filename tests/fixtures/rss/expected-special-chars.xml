@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0">
+  <channel>
+    <title>Cats &amp; Dogs</title>
+    <link>https://example.com</link>
+    <language>en-us</language>
+    <description>Titles with &lt;special&gt; chars</description>
+    <itunes:explicit>no</itunes:explicit>
+    <item>
+      <title>A &amp; B &lt;C&gt; "Quotes"</title>
+      <description>Desc with &amp; and &lt;tag&gt;</description>
+      <enclosure url="https://cdn.example.com/a.mp3" type="audio/mpeg" length="2048" />
+      <pubDate>Fri, 17 Jul 2026 05:00:00 GMT</pubDate>
+      <itunes:duration>03:00</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <guid isPermaLink="false">bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb</guid>
+    </item>
+  </channel>
+</rss>

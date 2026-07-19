@@ -59,6 +59,12 @@ TestResults/
 ######################
 *.log
 *.sqlite
+*.db
+*.db-shm
+*.db-wal
+/data/
+src/FeedForge.Api/data/
+src/FeedForge.Worker/data/
 # OS generated files #
 ######################
 .DS_Store?
